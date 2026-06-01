@@ -291,20 +291,7 @@ const { students, loading, error, removeStudent, pushStudent } = useStudents();
 
 ---
 
-## 5. Criterios de evaluacion
-
-| Criterio | Puntos |
-|---------|--------|
-| ThemeToggle funcional | 1 |
-| StudentList (lista vacia, render, seleccion, eliminar) | 2 |
-| StudentDetail (fetch paralelo, render, cleanup de useEffect) | 3 |
-| StudentForm (form controlado, validacion, submit, reset) | 3 |
-| StudentsPage (layout completo, handlers, integracion) | 3 |
-| **Total** | **12** |
-
----
-
-## 6. Recursos utiles
+## 5. Recursos utiles
 
 - [Documentacion oficial de React — Hooks](https://react.dev/reference/react)
 - [React `useEffect`](https://react.dev/reference/react/useEffect)
