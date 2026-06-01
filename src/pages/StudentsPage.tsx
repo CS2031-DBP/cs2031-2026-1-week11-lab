@@ -16,8 +16,12 @@ export function StudentsPage() {
   };
 
   const handleDelete = async (id: number) => {
-    await removeStudent(id);
-    if (selectedId === id) setSelectedId(null);
+    try {
+      await removeStudent(id);
+      if (selectedId === id) setSelectedId(null);
+    } catch {
+      console.error('Error al eliminar estudiante');
+    }
   };
 
   return (

@@ -15,15 +15,16 @@ export function StudentList({ students, selectedId, onSelect, onDelete }: Props)
   return (
     <ul className="student-list">
       {students.map(s => (
-        <li
-          key={s.id}
-          className={`student-item${selectedId === s.id ? ' selected' : ''}`}
-          onClick={() => onSelect(s.id)}
-        >
-          <span className="student-name">{s.firstname} {s.lastname}</span>
+        <li key={s.id} className={`student-item${selectedId === s.id ? ' selected' : ''}`}>
+          <button
+            className="student-name-btn"
+            onClick={() => onSelect(s.id)}
+          >
+            {s.firstname} {s.lastname}
+          </button>
           <button
             className="btn-delete"
-            onClick={e => { e.stopPropagation(); onDelete(s.id); }}
+            onClick={() => onDelete(s.id)}
             aria-label={`Eliminar ${s.firstname}`}
           >
             ✕

@@ -20,16 +20,25 @@ export function StudentDetail({ studentId }: Props) {
       return;
     }
 
+    let cancelled = false;
     setLoading(true);
     setError(null);
 
     Promise.all([getStudent(studentId), getStudentCourses(studentId)])
       .then(([studentData, coursesData]) => {
-        setStudent(studentData);
-        setCourses(coursesData);
+        if (!cancelled) {
+          setStudent(studentData);
+          setCourses(coursesData);
+        }
       })
-      .catch(() => setError('Error al cargar los datos del estudiante'))
-      .finally(() => setLoading(false));
+      .catch(() => {
+        if (!cancelled) setError('Error al cargar los datos del estudiante');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => { cancelled = true; };
   }, [studentId]);
 
   if (studentId === null) {

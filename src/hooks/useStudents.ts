@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import type { Student, CreateStudentDto } from '../types';
-import { getStudents, createStudent, deleteStudent } from '../api';
+import type { Student } from '../types';
+import { getStudents, deleteStudent } from '../api';
 
 export function useStudents() {
   const [students, setStudents] = useState<Student[]>([]);
@@ -18,12 +18,6 @@ export function useStudents() {
       .finally(() => setLoading(false));
   }, []);
 
-  const addStudent = async (data: CreateStudentDto) => {
-    const created = await createStudent(data);
-    setStudents(prev => [...prev, created]);
-    return created;
-  };
-
   const removeStudent = async (id: number) => {
     await deleteStudent(id);
     setStudents(prev => prev.filter(s => s.id !== id));
@@ -33,5 +27,5 @@ export function useStudents() {
     setStudents(prev => [...prev, student]);
   };
 
-  return { students, loading, error, addStudent, removeStudent, pushStudent };
+  return { students, loading, error, removeStudent, pushStudent };
 }

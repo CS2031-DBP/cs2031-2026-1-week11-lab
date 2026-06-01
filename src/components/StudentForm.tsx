@@ -36,7 +36,7 @@ export function StudentForm({ onCreated }: Props) {
     setApiError(null);
 
     const { firstname, lastname, email, phone, age, description, password } = form;
-    if (!firstname || !lastname || !email || !phone || !age || !description || !password) {
+    if (!firstname || !lastname || !email || !phone || age < 1 || !description || !password) {
       setValidationError('Todos los campos son obligatorios.');
       return;
     }
