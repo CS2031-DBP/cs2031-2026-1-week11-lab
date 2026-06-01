@@ -15,5 +15,9 @@ export function StudentList({ students, selectedId, onSelect, onDelete }: Props)
   //       - Resaltar si su id === selectedId (añade clase CSS 'selected')
   //       - Tener un botón para seleccionar el estudiante (llama onSelect)
   //       - Tener un botón para eliminar el estudiante (llama onDelete)
-  return <ul></ul>;
+  return (
+    <ul>
+      {/* TODO: mapea students para renderizar un <li> por cada estudiante */}
+    </ul>
+  );
 }

@@ -23,8 +23,8 @@ export function StudentsPage() {
 
   // TODO: Muestra un estado de carga si loading es true
   // TODO: Muestra un error si error no es null
-  // TODO: Renderiza el layout con:
-  //       - Header con ThemeToggle
+  // TODO: El header con ThemeToggle ya está renderizado abajo.
+  //       Agrega el resto del layout con:
   //       - Lista de estudiantes (StudentList) con los props correctos
   //       - Detalle del estudiante seleccionado (StudentDetail)
   //       - Formulario de creación (StudentForm) con handleCreated

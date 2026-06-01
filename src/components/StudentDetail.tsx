@@ -28,5 +28,6 @@ export function StudentDetail({ studentId }: Props) {
   // TODO: Si error, muestra el error
   // TODO: Muestra los datos del estudiante: nombre, email, teléfono, edad, descripción
   // TODO: Muestra la lista de cursos matriculados (nombre y créditos)
+  // TODO: reemplaza este return con los renderizados condicionales descritos arriba
   return <div>Selecciona un estudiante</div>;
 }

@@ -13,7 +13,7 @@ const emptyForm: CreateStudentDto = {
 
 export function StudentForm({ onCreated }: Props) {
   const [form, setForm] = useState<CreateStudentDto>(emptyForm);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null); // para errores de validación y de API
   const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
