@@ -1,60 +1,40 @@
 import { useState } from 'react';
-import type { Student } from '../types';
 import { useStudents } from '../hooks/useStudents';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { StudentList } from '../components/StudentList';
 import { StudentDetail } from '../components/StudentDetail';
 import { StudentForm } from '../components/StudentForm';
+import type { Student } from '../types';
 
 export function StudentsPage() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const { students, loading, error, pushStudent, removeStudent } = useStudents();
-
-  const handleCreated = (student: Student) => {
-    pushStudent(student);
-    setSelectedId(student.id);
-  };
+  const { students, loading, error, removeStudent, pushStudent } = useStudents();
 
   const handleDelete = async (id: number) => {
-    try {
-      await removeStudent(id);
-      if (selectedId === id) setSelectedId(null);
-    } catch {
-      console.error('Error al eliminar estudiante');
-    }
+    // TODO: Llama removeStudent(id) para eliminar el estudiante.
+    //       Si tenía seleccionado ese estudiante, limpia selectedId.
+    //       Maneja el error con try/catch.
   };
 
+  const handleCreated = (student: Student) => {
+    // TODO: Agrega el estudiante creado a la lista usando pushStudent.
+    //       Selecciónalo automáticamente (setSelectedId).
+  };
+
+  // TODO: Muestra un estado de carga si loading es true
+  // TODO: Muestra un error si error no es null
+  // TODO: Renderiza el layout con:
+  //       - Header con ThemeToggle
+  //       - Lista de estudiantes (StudentList) con los props correctos
+  //       - Detalle del estudiante seleccionado (StudentDetail)
+  //       - Formulario de creación (StudentForm) con handleCreated
   return (
     <div className="page">
       <header className="page-header">
-        <h1 className="page-title">Gestión de Estudiantes</h1>
+        <h1>Estudiantes</h1>
         <ThemeToggle />
       </header>
-
-      {loading && <p className="empty">Cargando estudiantes...</p>}
-      {error && <p className="error">{error}</p>}
-
-      {!loading && (
-        <div className="page-body">
-          <aside className="sidebar card">
-            <h2 className="section-title">Estudiantes</h2>
-            <StudentList
-              students={students}
-              selectedId={selectedId}
-              onSelect={setSelectedId}
-              onDelete={handleDelete}
-            />
-          </aside>
-
-          <main className="detail-area card">
-            <StudentDetail studentId={selectedId} />
-          </main>
-        </div>
-      )}
-
-      <section className="form-section">
-        <StudentForm onCreated={handleCreated} />
-      </section>
+      <p>TODO: implementar el layout</p>
     </div>
   );
 }

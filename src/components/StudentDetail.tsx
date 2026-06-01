@@ -13,85 +13,20 @@ export function StudentDetail({ studentId }: Props) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (studentId === null) {
-      setStudent(null);
-      setCourses([]);
-      setError(null);
-      return;
-    }
-
-    let cancelled = false;
-    setLoading(true);
-    setError(null);
-
-    Promise.all([getStudent(studentId), getStudentCourses(studentId)])
-      .then(([studentData, coursesData]) => {
-        if (!cancelled) {
-          setStudent(studentData);
-          setCourses(coursesData);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setError('Error al cargar los datos del estudiante');
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => { cancelled = true; };
+    // TODO: Si studentId es null, limpia el estado (student=null, courses=[]) y retorna.
+    // TODO: Usa Promise.all para obtener en paralelo:
+    //       - getStudent(studentId)
+    //       - getStudentCourses(studentId)
+    // TODO: Maneja el estado loading y error.
+    // TODO: Retorna una función de cleanup que cancele las actualizaciones de estado
+    //       si el componente se desmonta antes de que termine la petición
+    //       (tip: usa una variable booleana `cancelled`).
   }, [studentId]);
 
-  if (studentId === null) {
-    return <p className="empty">Selecciona un estudiante</p>;
-  }
-
-  if (loading) {
-    return <p className="empty">Cargando...</p>;
-  }
-
-  if (error) {
-    return <p className="error">{error}</p>;
-  }
-
-  if (!student) {
-    return null;
-  }
-
-  return (
-    <div className="student-detail">
-      <h2 className="detail-name">{student.firstname} {student.lastname}</h2>
-      <div className="detail-fields">
-        <div className="detail-row">
-          <span className="detail-label">Email:</span>
-          <span>{student.email}</span>
-        </div>
-        <div className="detail-row">
-          <span className="detail-label">Teléfono:</span>
-          <span>{student.phone}</span>
-        </div>
-        <div className="detail-row">
-          <span className="detail-label">Edad:</span>
-          <span>{student.age}</span>
-        </div>
-        <div className="detail-row">
-          <span className="detail-label">Descripción:</span>
-          <span>{student.description}</span>
-        </div>
-      </div>
-
-      <h3 className="courses-title">Cursos matriculados</h3>
-      {courses.length === 0 ? (
-        <p className="empty">Sin cursos matriculados.</p>
-      ) : (
-        <ul className="course-list">
-          {courses.map(c => (
-            <li key={c.id} className="course-item">
-              <span className="course-name">{c.name}</span>
-              <span className="course-credits">{c.credits} créditos</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
+  // TODO: Si studentId es null, muestra "Selecciona un estudiante"
+  // TODO: Si loading, muestra "Cargando..."
+  // TODO: Si error, muestra el error
+  // TODO: Muestra los datos del estudiante: nombre, email, teléfono, edad, descripción
+  // TODO: Muestra la lista de cursos matriculados (nombre y créditos)
+  return <div>Selecciona un estudiante</div>;
 }
