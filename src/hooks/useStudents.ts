@@ -29,5 +29,9 @@ export function useStudents() {
     setStudents(prev => prev.filter(s => s.id !== id));
   };
 
-  return { students, loading, error, addStudent, removeStudent };
+  const pushStudent = (student: Student) => {
+    setStudents(prev => [...prev, student]);
+  };
+
+  return { students, loading, error, addStudent, removeStudent, pushStudent };
 }
